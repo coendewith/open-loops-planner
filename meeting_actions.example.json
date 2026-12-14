@@ -1,0 +1,28 @@
+[
+  {
+    "id": "planning-exercises",
+    "date": "2030-04-08",
+    "meeting": "Workshop planning",
+    "url": "https://example.org/workshop/notes",
+    "project": "workshop",
+    "parent": "Agenda",
+    "action": "Choose two exercises for the workshop",
+    "owner": "Me",
+    "due": "2030-04-10",
+    "loop_id": "workshop-agenda",
+    "status": "Open"
+  },
+  {
+    "id": "planning-attendance",
+    "date": "2030-04-08",
+    "meeting": "Workshop planning",
+    "url": "https://example.org/workshop/notes",
+    "project": "workshop",
+    "parent": "Venue",
+    "action": "Confirm the final participation count",
+    "owner": "Workshop facilitator",
+    "due": "",
+    "loop_id": "",
+    "status": "Waiting"
+  }
+]

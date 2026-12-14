@@ -1,47 +1,41 @@
-# Open Loops planner
+# Open Loops
 
-A Claude Code setup that sweeps your work tools (Gmail, Slack, calendar, Drive, meeting notes),
-keeps one list of everything you owe or are owed, drafts the messages you still have to send,
-and puts it all in a private Claude Doc. In the doc you mark loops done, steer them and edit the
-drafts; Claude reads that back on the next run.
+A private Google Sheets planner for your own work. An AI agent gathers commitments from the tools you choose, organizes deadlines and prepares drafts. You decide which tasks to hand back to an agent.
 
-## How it works
+## Start with one prompt
 
-1. You say "update the loops".
-2. Claude reads what you changed in the doc: ticked loops, steers, comments, edited drafts.
-3. One background agent per tool sweeps the days since the last run, read-only.
-4. Claude merges the findings into `loops.json`, checks the urgent ones itself and rebuilds the doc.
+Copy this into an agent with local file access, Python 3.10+ and Google Sheets editing tools. Use a work account approved for the sources you choose.
 
-Nothing is ever sent for you. Drafts wait in Gmail or in `prep/` until you send them yourself.
+```text
+Set up my private Google Sheets planner from https://github.com/coendewith/open-loops-planner. Download the latest release ZIP, read INSTALL.md and follow it. Use my own accounts and a new private sheet. Ask which sources to include, then build my first 14-day plan with deadlines, editable drafts and meeting subtasks. Keep schedules off and execution manual. Never send or post anything. Return my sheet link and show me how to hand off one task.
+```
 
-## What the doc shows
+[Download the ZIP](https://github.com/coendewith/open-loops-planner/releases/latest/download/open-loops-planner.zip) · [Copy the setup prompt](SETUP_PROMPT.md) · [Agent instructions](INSTALL.md)
 
-Four sections ranked like an Eisenhower matrix: do now, plan, quick or hand off, later or drop.
-Each lists your **tasks** first, then the **messages to send**, as checklists you tick off. Every
-line has a time estimate, its due date and a link to where it came from (the meeting note, email
-thread, Slack message or file), and each section shows its total time. The drafts sit in full
-under their section, to edit in place. Then what others owe you, and what closed recently.
+The ZIP contains code, guides and fictional examples. Each person gets their own local folder and private sheet. You can start with one source. Supported workflows cover Gmail, Google Calendar, Google Drive, Slack, Granola and other meeting notes your agent can read. The installer uses your agent's existing connections. A chat without tools can still work on copied JSON.
 
-## Set it up
+## Plan your day
 
-Paste the prompt in [SETUP_PROMPT.md](SETUP_PROMPT.md) into Claude Code. It clones this repo,
-fills in your details and glossary, checks your connectors, creates your doc and runs the first
-sweep.
-
-## Files
-
-| File | What it is |
+| Tab | What to do |
 | --- | --- |
-| `CLAUDE.md` | The instructions Claude follows when you say "update the loops" |
-| `sweep-brief.md` | The prompts for the source agents, and your glossary of projects and people |
-| `build.py` | Checks `loops.json` and writes the doc's ranked checklists, with time estimates and source links |
-| `loops.example.json` | The data format; copied to `loops.json` at setup |
+| **Overview** | Scan tasks in priority order. Pick an action, add instructions or open a draft. |
+| **Messages** | Edit the full text in column B. Follow **Task →** to return to the matching task. |
+| **Roadmap** | Choose weeks or months, a time window and a project. Switch from **Milestones** to **Major only** or **All deadlines**. Expand the **+** above G–J to add personal dates. |
+| **Meeting actions** | Follow a project into a workstream and its next steps. Filter by owner or status, or search in D2. Open the linked meeting to check the original discussion. **Detected** means the finding needs review. |
+| **Completed** | Search the full completion history in C2 or filter by period and project. Dropped work is excluded. |
 
-`loops.json`, `doc_tables.md`, `sweeps/` and `prep/` stay on your machine (see `.gitignore`):
-they hold colleague names and message content.
+## Hand off a task
 
-## Make it yours
+1. Tick **Select** in Overview column O for the rows you want.
+2. Choose one route. Copy **C2** with Ctrl+C or ⌘C into a trusted agent for results in chat. Or ask your installed planner agent to **Apply my checked planner rows** to sync the selected changes.
+3. Copying leaves the boxes checked. Untick them before a later run. A successful manual run clears the choices it verified.
 
-Everything is plain text. Tell Claude what you don't like about the list or the doc, and ask
-it to change `CLAUDE.md` or `sweep-brief.md`. The glossary is what makes sweeps accurate: keep
-adding projects, people and the words your meeting notes get wrong.
+Selected JSON can include message text, recipients, source links and task context. Review your selection before copying it. If the selection exceeds the cell limit, split it into smaller groups.
+
+**Sheet edits never start work.** The optional [evening refresh](prompts/refresh.md) and [morning meeting check](prompts/morning.md) only prepare the plan and briefs. The [manual task](prompts/manual.md) has no timer. Messages stay drafts.
+
+## Requirements and privacy
+
+Use a persistent private folder on macOS, Linux or WSL with Python 3.10+, standard time zone data and a Sheets connector that can create a private spreadsheet, read values and submit native batch updates. No Python packages or API keys are bundled. Connect services through your agent's normal sign-in flow. The code creates local files and Sheets request data. The agent runs the connectors.
+
+Keep the installed folder private. It contains working notes and drafts after setup. Never upload that folder, private exports or screenshots to this repository. Share the original ZIP link with colleagues. Run `python3 -m unittest discover` to test the template offline.

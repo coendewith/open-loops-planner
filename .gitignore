@@ -1,9 +1,32 @@
-# Your data: colleague names and message content. Keep it local.
-loops.json
-doc_tables.md
-sweeps/
-prep/
-
-__pycache__/
-.DS_Store
-.claude/
+# Allow only source, documentation and synthetic fixtures. A working
+# planner contains confidential drafts, meeting notes and file links.
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/SETUP_PROMPT.md
+!/INSTALL.md
+!/sweep-brief.md
+!/prompts/
+!/prompts/refresh.md
+!/prompts/morning.md
+!/prompts/manual.md
+!/loops.example.json
+!/meeting_actions.example.json
+!/build.py
+!/sheet.py
+!/planner.py
+!/overview.py
+!/planner_layout.py
+!/message_rows.py
+!/handoff.py
+!/plan_lock.py
+!/views.py
+!/test_build.py
+!/test_handoff.py
+!/test_message_rows.py
+!/test_overview.py
+!/test_plan_lock.py
+!/test_views.py
+!/test_planner.py

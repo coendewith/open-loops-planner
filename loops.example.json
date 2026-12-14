@@ -1,51 +1,101 @@
 {
- "meta": {
-  "swept_at": "2026-11-01",
-  "previous_sweep": "2026-11-01",
-  "doc": {"url": "", "project": "", "body": "", "rev": 0}
- },
- "projects": {
-  "example": "Example project",
-  "ops": "Admin",
-  "other": "Other"
- },
- "items": [
-  {
-   "id": "example-review-deck",
-   "status": "open",
-   "type": "action",
-   "project": "example",
-   "title": "Example: review the draft deck before Friday",
-   "detail": "A task: work you do yourself. What was asked and what is already done. Delete this example at setup.",
-   "due": "2026-11-06",
-   "since": "2026-11-01",
-   "who": "A colleague",
-   "q": 1,
-   "est": 60,
-   "src": "Meeting, 1 Nov",
-   "url": "https://example.com/meeting-note",
-   "source": "Meeting notes 2026-11-01"
+  "meta": {
+    "swept_at": "2030-04-08",
+    "previous_sweep": null,
+    "timezone": "UTC"
   },
-  {
-   "id": "example-reply-partner",
-   "status": "open",
-   "type": "reply",
-   "project": "example",
-   "title": "Example: answer a partner's question",
-   "detail": "A message: the loop closes once its drafted message is sent. Delete this example at setup.",
-   "due": null,
-   "since": "2026-11-01",
-   "who": "A partner",
-   "q": 3,
-   "est": 5,
-   "src": "Gmail, 1 Nov",
-   "url": "https://mail.google.com/",
-   "source": "Gmail thread \"Question\" 2026-11-01",
-   "drafts": ["gmail:r1234567890"]
-  }
- ],
- "waiting": [
-  {"who": "A colleague", "what": "The numbers they promised for the report", "since": "2026-11-01",
-   "src": "Meeting, 1 Nov", "url": "https://example.com/meeting-note"}
- ]
+  "projects": {
+    "workshop": "Example workshop",
+    "ops": "Operations",
+    "other": "Other"
+  },
+  "sections": [{"id": "work", "title": "Work"}],
+  "items": [
+    {
+      "id": "workshop-agenda",
+      "status": "open",
+      "type": "action",
+      "project": "workshop",
+      "section": "work",
+      "title": "Choose two exercises for the workshop",
+      "detail": "The agenda has room for two 15-minute exercises. Pick one introduction and one group activity.",
+      "due": "2030-04-10",
+      "since": "2030-04-08",
+      "q": 2,
+      "est": 25,
+      "src": "Planning notes",
+      "url": "https://example.org/workshop/notes"
+    },
+    {
+      "id": "workshop-room",
+      "status": "open",
+      "type": "reply",
+      "project": "workshop",
+      "section": "work",
+      "title": "Ask the venue about table layout",
+      "detail": "Check if the workshop room can seat four small groups.",
+      "due": null,
+      "since": "2030-04-08",
+      "q": 3,
+      "est": 5,
+      "src": "Venue enquiry",
+      "url": "https://example.org/workshop/enquiry",
+      "outputs": [
+        {
+          "head": "Venue team · Workshop room",
+          "link": "https://example.org/workshop/enquiry",
+          "note": "Check the number of participants before using this draft.",
+          "text": "Hi team,\n\nCould you set up four tables with six chairs each for the workshop? If that layout is too tight, what arrangement would you suggest for 24 people?\n\nThanks for your help!"
+        }
+      ]
+    },
+    {
+      "id": "workshop-format",
+      "status": "done",
+      "type": "decision",
+      "project": "workshop",
+      "section": "work",
+      "title": "Confirm the workshop length",
+      "detail": "Agree on the total time available for the introduction and group work.",
+      "since": "2030-04-04",
+      "closed": "2030-04-08",
+      "closed_note": "The planning group agreed to a one-hour workshop.",
+      "src": "Planning notes",
+      "url": "https://example.org/workshop/notes"
+    }
+  ],
+  "waiting": [
+    {
+      "who": "Workshop facilitator",
+      "what": "Final participation count",
+      "since": "2030-04-08",
+      "src": "Planning notes",
+      "url": "https://example.org/workshop/notes"
+    }
+  ],
+  "parts": [
+    {
+      "project": "workshop",
+      "part": "Agenda",
+      "stage": "Drafting",
+      "due": "2030-04-10",
+      "next": "Choose the exercises.",
+      "ids": ["workshop-agenda"]
+    }
+  ],
+  "milestones": [
+    {"project": "workshop", "date": "2030-04-10", "label": "Agree the workshop agenda", "key": true, "done": false}
+  ],
+  "meetings": [
+    {
+      "id": "workshop-review",
+      "start": "2030-04-09T14:00",
+      "end": "14:30",
+      "title": "Review the workshop agenda",
+      "role": "active",
+      "ids": ["workshop-agenda"],
+      "url": "https://example.org/workshop/review"
+    }
+  ],
+  "meeting_roles": {}
 }
