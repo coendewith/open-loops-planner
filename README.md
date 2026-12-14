@@ -21,7 +21,7 @@ The ZIP contains code, guides and fictional examples. Each person gets their own
 | **Overview** | Scan tasks in priority order. Pick an action, add instructions or open a draft. |
 | **Messages** | Edit the full text in column B. Follow **Task →** to return to the matching task. |
 | **Roadmap** | Choose weeks or months, a time window and a project. Switch from **Milestones** to **Major only** or **All deadlines**. Expand the **+** above G–J to add personal dates. |
-| **Meeting actions** | Follow a project into a workstream and its next steps. Filter by owner or status, or search in D2. Open the linked meeting to check the original discussion. **Detected** means the finding needs review. |
+| **Meeting actions** | Pick a project in A2, then one of its workstreams in E2. Filter by owner or status in C2, or search in D2. Open the linked meeting to check the original discussion. **Detected** means the finding needs review. |
 | **Completed** | Search the full completion history in C2 or filter by period and project. Dropped work is excluded. |
 
 ## Hand off a task

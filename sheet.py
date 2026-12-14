@@ -170,7 +170,7 @@ HOW = [
     ["Privacy", "The JSON can contain private text and links. Review the selection before copying. Untick rows to remove them from the next handoff."],
     ["Selection", "Copying keeps your checkmarks. Untick them after pasting if you no longer want those rows included. A manual run unchecks verified successes."],
     ["Roadmap", "Choose week or month in A2, a time window in B2, a project in C2 and a deadline type in D2. Expand G–J to add your own dates in rows 4–503."],
-    ["Meeting actions", "Filter by project, sort by workstream or date, choose a status or search in D2. Detected means it needs review. Follow the meeting link for context."],
+    ["Meeting actions", "Choose a project in A2, then a workstream in E2. Filter in C2 or search D2. Detected needs review. Open the meeting link for context."],
     ["Completed", "All completed tasks are retained. Filter by period or project, or search for a word in C2. Dropped tasks are excluded."],
     ["Waiting", "Reference list of work that depends on someone else."],
     ["Closed", "Recently completed or dropped tasks."],

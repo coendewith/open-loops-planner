@@ -129,6 +129,7 @@ found),"No matches")'''.replace('\n','')
 ACTION_FORMULA = '''=IFNA(LET(
 projs,Records!L2:L,states,Records!N2:N,scope,Records!T2:T,
 hits,FILTER(Records!L2:U,Records!U2:U<>"",(($A$2="All projects")+(projs=$A$2))>0,
+(($E$2="All workstreams")+($E$2="")+(Records!M2:M=$E$2))>0,
 (($C$2="All actions")+($C$2="Mine")*(scope="Mine")+($C$2="Unassigned")*(scope="Unassigned")+
 ($C$2="Unresolved")*(states<>"Done")*(states<>"Dropped")+(states=$C$2))>0,
 ISNUMBER(FIND(LOWER($D$2),LOWER(projs&" "&Records!M2:M&" "&Records!O2:O&" "&Records!R2:R)))),
@@ -205,10 +206,10 @@ def setup(records=RECORDS, reuse=False):
         ['Project','Workstream','Status','Next step  ·  owner first','Due','Meeting date','Meeting  ↗'],
         ['Meeting actions','','=COUNTA(Records!U2:U)&" actions"','=IF(A4="No matches","No matches",COUNTA(D4:D)&" in view     ·     "&COUNTIF(C4:C,"Detected")&" to review")',
          'Detected means the action still needs review.','',''],
-        ['All projects','By project','All actions','','Search in D2 for a person, topic or meeting.','',''],
+        ['All projects','By project','All actions','','All workstreams','','Search in D2 for a name or topic.'],
         {0:None,1:['By project','Newest first','By due date'],2:['All actions','Unresolved','Mine','Unassigned','Open','Detected','Decision','Waiting','Done','Dropped']},
         ACTION_FORMULA,[4,5],67,'4C4985')
-    req += [merge(ACTIONS,0,4,7),merge(ACTIONS,1,4,7),
+    req += [merge(ACTIONS,0,4,7),
             style(grid(ACTIONS,1,2,3,4),INPUT,INK,True),
             style(grid(ACTIONS,3,None,0,1),fg='474483',bold=True,pt=9),
             style(grid(ACTIONS,3,None,1,2),fg=MUTED,pt=9),
@@ -228,7 +229,7 @@ def setup(records=RECORDS, reuse=False):
             style(grid(DONE,3,None,0,1),fg=TEAL,bold=True), style(grid(DONE,3,None,3,4),fg=MUTED,pt=9),
             style(grid(DONE,3,None,4,5),fg=TEAL,bold=True,pt=9,align='CENTER'),
             note(DONE,1,2,'Type a word or phrase. Clear the search text to show the full log.')]
-    return req + link_columns()
+    return req + link_columns() + workstream_filter()
 
 
 def link_columns():
@@ -246,3 +247,21 @@ def link_columns():
                 {'repeatCell':{'range':grid(sid,3,VIEW_ROWS,n-1,n),
                                'cell':cell(link),'fields':'userEnteredValue'}}]
     return out
+
+
+def workstream_filter():
+    # Keep only workstreams that belong to the chosen project in the menu.
+    choices = ('=IFNA(VSTACK("All workstreams",SORT(UNIQUE(FILTER(Records!M2:M,'
+               'Records!M2:M<>"",(($A$2="All projects")+(Records!L2:L=$A$2))>0)))),"")')
+    area = grid(ACTIONS,1,2,4,6)
+    return [
+        {'appendDimension':{'sheetId':ACTIONS,'dimension':'COLUMNS','length':1}},
+        dim(ACTIONS,'COLUMNS',17,18,hiddenByUser=True),
+        put(ACTIONS,0,17,[[choices]]),
+        merge(ACTIONS,1,4,6),
+        style(area,MINT,TEAL,True),
+        {'setDataValidation':{'range':area,'rule':{'condition':{'type':'ONE_OF_RANGE',
+            'values':[{'userEnteredValue':"='Meeting actions'!$R$1:$R$5000"}]},
+            'strict':True,'showCustomUi':True}}},
+        note(ACTIONS,1,4,'Choose a project in A2, then one of its workstreams here. Reset to All workstreams to see every branch.'),
+    ]

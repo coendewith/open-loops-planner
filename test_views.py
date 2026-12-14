@@ -121,6 +121,19 @@ class LayoutTests(unittest.TestCase):
         reuse = views.setup(records=42, reuse=True)
         self.assertEqual(reuse[0]["updateSheetProperties"]["properties"]["sheetId"], 42)
 
+    def test_project_filters_the_workstream_menu_and_action_list(self):
+        requests = views.workstream_filter()
+        source = next(r["updateCells"] for r in requests if "updateCells" in r)
+        self.assertEqual(source["range"]["startColumnIndex"], 17)
+        menu = source["rows"][0]["values"][0]["userEnteredValue"]["formulaValue"]
+        self.assertIn('Records!L2:L=$A$2', menu)
+        self.assertIn("UNIQUE(FILTER(Records!M2:M", menu)
+        self.assertIn('Records!M2:M=$E$2', views.ACTION_FORMULA)
+        self.assertIn('"All workstreams"', views.ACTION_FORMULA)
+        rule = next(r["setDataValidation"] for r in requests if "setDataValidation" in r)
+        self.assertEqual(rule["range"]["startColumnIndex"], 4)
+        self.assertIn("$R$1:", rule["rule"]["condition"]["values"][0]["userEnteredValue"])
+
     def test_final_formulas_and_link_columns(self):
         formulas, links, menus = {}, {}, {}
         for op in views.setup():
